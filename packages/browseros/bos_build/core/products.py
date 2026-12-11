@@ -72,6 +72,8 @@ class ProductDescriptor:
     mac: MacProductIdentity
     linux: LinuxProductIdentity
     windows: WindowsProductIdentity
+    # Husk fork: GN args appended after the product args (default none).
+    extra_gn_args: tuple[str, ...] = ()
 
     def app_name(self, build_type: str) -> str:
         """Return the display app name for a release or debug build."""

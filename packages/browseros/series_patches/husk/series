@@ -1,0 +1,3 @@
+# Husk fork patches, applied in order by the husk_patches step
+# (after BrowserOS's own patches, Husk builds only).
+0001-husk-product-dir-and-extension-id.patch

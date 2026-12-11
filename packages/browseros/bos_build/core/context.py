@@ -362,6 +362,7 @@ class Context:
             f'browseros_product = "{self.product.gn_product}"',
             f"browseros_allow_runtime_product_override = {dev_build}",
             f"browseros_package_all_server_resources = {dev_build}",
+            *self.product.extra_gn_args,  # Husk fork
         ]
 
     def get_features_yaml_path(self) -> Path:

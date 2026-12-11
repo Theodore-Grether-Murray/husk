@@ -31,6 +31,18 @@ are in `docs/husk/`.
 | `packages/browseros/bos_build/products/products_test.py` | registry now has three products |
 | `packages/browseros/bos_build/core/context_test.py` | debug extension union includes Husk's |
 | `packages/browseros/bos_build/cli/release_test.py` | `--all` spans three products |
+| `packages/browseros/bos_build/core/products.py` | `extra_gn_args` field on ProductDescriptor (default empty) |
+| `packages/browseros/bos_build/core/context.py` | appends `extra_gn_args` to product GN args |
+| `packages/browseros/bos_build/core/planner.py` | inserts `husk_patches` after `patches` for product `husk` |
+| `packages/browseros/bos_build/steps/__init__.py` | registers the `husk_patches` step |
+| `packages/browseros/bos_build/config/copy_resources.yaml` | Husk icon entries; neo server entries also serve `husk` |
+| `packages/browseros/bos_build/config/download_resources.yaml` | neo onboarding resources also serve `husk` |
+| `packages/browseros/bos_build/config/BROWSEROS_RELEASE_MIN_CHROMIUM_VERSION` | lowered to 155.0.8059.26, the Chromium the public patches target (see note) |
+| `packages/browseros/bos_build/core/step_test.py`, `steps/resources/resources_test.py` | expect the Husk step and product |
+
+**Note on Chromium version:** upstream ships neo releases on Chromium 158 built from a patch
+package that isn't in the public repo (`--patch-root`). The public patches target Chromium 155.
+Husk builds 155 until it gets newer patches, which means it lags Chromium security fixes.
 
 ## Build machine
 

@@ -1,0 +1,109 @@
+# Copyright 2020 The Chromium Authors
+# Use of this source code is governed by a BSD-style license that can be
+# found in the LICENSE file.
+
+import("//build/config/chrome_build.gni")
+
+if (is_chrome_branded) {
+  import("//chrome/updater/internal/branding_google.gni")
+} else {
+  browser_name = "Husk"
+  browser_product_name = "Husk"
+  crash_product_name = "HuskUpdater"
+  crash_upload_url = "https://clients2.google.com/cr/staging_report"
+  help_center_url = "http://support.google.com/installer/"
+  app_logo_url = "https://dl.google.com/update2/installers/icons/"
+  keystone_app_name = "HuskSoftwareUpdate"
+  keystone_bundle_identifier = "com.huskbrowser.HuskKeystone"
+  mac_browser_bundle_identifier = "com.huskbrowser.Husk"
+  mac_updater_bundle_identifier = "com.huskbrowser.HuskUpdater"
+  privileged_helper_bundle_name = "HuskUpdaterPrivilegedHelper"
+  privileged_helper_name = "com.huskbrowser.Husk.UpdaterPrivilegedHelper"
+  updater_app_icon_path = "//chrome/app/theme/chromium/mac/app.icns"
+  updater_company_full_name = "Husk"
+  updater_company_short_name = "Husk"
+  updater_company_short_name_lowercase = "husk"
+  updater_company_short_name_uppercase = "HUSK"
+  updater_copyright =
+      "Copyright 2026 Husk. All rights reserved."
+  updater_product_full_name = "HuskUpdater"
+  updater_product_full_name_dashed_lowercase = "husk-updater"
+  updater_product_full_display_name = "Husk Updater"
+  updater_metainstaller_name = "Husk Installer"
+  mac_team_identifier = "PLACEHOLDER"
+  updater_appid = "{123BBA22-82C0-4417-8358-4EE3C6886433}"
+  browser_appid = "{6E0D9A4C-3B71-4F0E-9D5A-8C2B7E41F3A6}"
+  qualification_appid = "{ADC27729-7801-4ACF-BB53-C86A4995EA35}"
+  crx_pkhash = ""
+  legacy_service_name_prefix = "cupdate"
+  prefs_access_mutex = "{D0114133-D670-444B-B96E-B7FEB92E3364}"
+  setup_mutex_prefix = "{63AE9DBA-C187-417F-9561-7154F54B3D23}"
+  grdfile_name = "chromium_strings"
+  extra_args_is_chrome_branded = "IS_CHROME_BRANDED=False"
+  update_check_url = ""
+  updater_event_logging_url = ""
+
+  UpdaterLegacyLibGUID = "9C4CEA2B-3974-434B-AC5B-ADEC8D67628D"
+  GoogleUpdate3WebUserClassGUID = "07759FD2-4CB7-45C7-863C-FC5D799D2549"
+  GoogleUpdate3WebSystemClassGUID = "980FC091-5D71-4D1E-BB8D-CF4D3F8FE1C7"
+  GoogleUpdate3WebServiceClassGUID = "ED54DFFE-5C05-446F-A71A-F44602047731"
+  PolicyStatusUserClassGUID = "B86C9A15-FAE8-4012-93B5-52ED09ABCF8D"
+  PolicyStatusSystemClassGUID = "DFE15A7A-3898-4054-B32D-653B840286AF"
+  ProcessLauncherClassGUID = "D3A1EDD5-C51A-4D02-8C37-580F958BC418"
+
+  IAppVersionWebGUID = "DBC7E923-9AFA-4F6B-BDDE-CB95A785AEE8"
+  IAppVersionWebUserGUID = "EC8A5A80-FD78-46B8-B1D3-9151151C9DB1"
+  IAppVersionWebSystemGUID = "98DAF698-A55C-4790-8380-4224D1BB4BD8"
+
+  ICurrentStateGUID = "BF2D1207-E915-4587-BD45-CFB28DF92F68"
+  ICurrentStateUserGUID = "4FB2AF26-E292-4D53-B137-8A922D67718B"
+  ICurrentStateSystemGUID = "3DA0A0E4-4260-4D75-84B8-80167A4874A1"
+
+  IGoogleUpdate3WebGUID = "FA709474-9EAD-48DF-AF5C-EF1EACADD477"
+  IGoogleUpdate3WebUserGUID = "41B4DEB4-7EEF-4C06-870E-3716EA03BBB7"
+  IGoogleUpdate3WebSystemGUID = "7A904C9E-F5C4-4F1E-AD7F-01656C48C388"
+
+  IAppBundleWebGUID = "F6116132-8E36-4864-85DE-97198E33E7C3"
+  IAppBundleWebUserGUID = "B7288A1E-8EE7-4D70-BC7C-B981D8586C09"
+  IAppBundleWebSystemGUID = "4CBDA7A0-1636-440E-BBC8-C843A424C9BD"
+
+  IAppWebGUID = "1595458A-DAC4-47FD-8189-7C9DF4DEAE97"
+  IAppWebUserGUID = "503C8637-77C6-4DC6-9FBD-34308F1EE58C"
+  IAppWebSystemGUID = "F930EFAD-FD25-4CFE-95FA-E780EC2F5104"
+
+  IAppCommandWebGUID = "4F7988F4-E85B-43F2-A0F3-272D7E2CB696"
+  IAppCommandWebUserGUID = "A69BD009-0E55-4F69-8529-4F334D201582"
+  IAppCommandWebSystemGUID = "4A08C71E-F250-4495-8708-D2C82CBDC8EF"
+
+  IPolicyStatusGUID = "481B375D-2F08-40B1-A6EA-2B0499707E45"
+  IPolicyStatusUserGUID = "A80348F9-12DB-4A3A-8E72-E7C4A609EF6F"
+  IPolicyStatusSystemGUID = "F24F8D1F-5F45-441E-8CA4-A8F5DE37537F"
+
+  IPolicyStatus2GUID = "466C1951-E254-482A-BC3A-FE586617A3A2"
+  IPolicyStatus2UserGUID = "2BEA3D69-FEE4-4114-ADAD-6A470692B7ED"
+  IPolicyStatus2SystemGUID = "74846A87-6279-4D48-8ABD-0496038F3709"
+
+  IPolicyStatus3GUID = "930E6575-E6D4-435E-BF30-09755880B169"
+  IPolicyStatus3UserGUID = "F1E88E91-5281-4AD8-BE5E-27440D0D697E"
+  IPolicyStatus3SystemGUID = "A3BEB2CE-12DC-499D-A623-AA9114657189"
+
+  IPolicyStatus4GUID = "288C9094-FCFE-42DE-A1BD-1589AE978C9E"
+  IPolicyStatus4UserGUID = "9C376D1D-C10D-4344-8FC7-C30BCBDF755E"
+  IPolicyStatus4SystemGUID = "058C188C-C3AC-49B6-8360-E89570231C00"
+
+  IPolicyStatusValueGUID = "771F5D73-DC92-47BF-962C-CC9F52F381A6"
+  IPolicyStatusValueUserGUID = "93505539-A5CC-4313-B677-5CDCB4DE2B3B"
+  IPolicyStatusValueSystemGUID = "6F42674A-2EA0-477A-98E9-8AA443B24E1A"
+
+  IProcessLauncherGUID = "8E161882-08D4-49C6-8E3C-9FDCFF2652B1"
+  IProcessLauncherSystemGUID = "470ADBA1-7486-4F6C-A6E9-0FD026D1BF2F"
+
+  IProcessLauncher2GUID = "BBB0B296-101D-4C0A-8967-7343F7EDA892"
+  IProcessLauncher2SystemGUID = "8148EEE3-9094-46BE-A4B8-ADB60B976514"
+
+  if (is_mac) {
+    legacy_google_update_appid = keystone_bundle_identifier
+  } else {
+    legacy_google_update_appid = "{C7729270-7490-48F9-B0D5-5C35E842722F}"
+  }
+}

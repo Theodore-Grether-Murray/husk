@@ -1,0 +1,151 @@
+diff --git a/chrome/browser/browseros/BUILD.gn b/chrome/browser/browseros/BUILD.gn
+index 0c2aebd..ffba89b 100644
+--- a/chrome/browser/browseros/BUILD.gn
++++ b/chrome/browser/browseros/BUILD.gn
+@@ -28,6 +28,7 @@ buildflag_header("buildflags") {
+   flags = [
+     "BROWSEROS_PRODUCT_BROWSEROS=$browseros_product_browseros",
+     "BROWSEROS_PRODUCT_BROWSERCLAW=$browseros_product_browserclaw",
++    "BROWSEROS_IS_HUSK=$browseros_is_husk",
+     "BROWSEROS_ALLOW_RUNTIME_PRODUCT_OVERRIDE=$browseros_allow_runtime_product_override",
+   ]
+ }
+diff --git a/chrome/browser/browseros/buildflags.gni b/chrome/browser/browseros/buildflags.gni
+index e9c2702..9e63955 100644
+--- a/chrome/browser/browseros/buildflags.gni
++++ b/chrome/browser/browseros/buildflags.gni
+@@ -18,17 +18,27 @@ declare_args() {
+   browseros_package_all_server_resources = true
+ }
+ 
++declare_args() {
++  # Husk fork: ship the browserclaw product under another identity. When
++  # non-empty it renames the profile dir, the keychain item and the bundled
++  # app extension. "Husk" is the only supported value.
++  browseros_product_dir_name_override = ""
++}
++
+ assert(browseros_product == "browseros" || browseros_product == "browserclaw",
+        "browseros_product must be 'browseros' or 'browserclaw'")
+ 
+ browseros_product_browseros = browseros_product == "browseros"
+ browseros_product_browserclaw = browseros_product == "browserclaw"
++browseros_is_husk = browseros_product_dir_name_override == "Husk"
+ 
+ # macOS profile root: substituted into app-Info.plist's CrProductDirName by
+ # //chrome:chrome_app. Linux/Windows read the buildflags directly in
+ # chrome_paths_linux.cc / chromium_install_modes.h. Changing a value orphans
+ # every existing install's profile.
+-if (browseros_product_browserclaw) {
++if (browseros_product_dir_name_override != "") {
++  browseros_product_dir_name = browseros_product_dir_name_override
++} else if (browseros_product_browserclaw) {
+   browseros_product_dir_name = "BrowserClaw"
+ } else {
+   browseros_product_dir_name = "BrowserOS"
+diff --git a/chrome/browser/browseros/bundled_extensions/BUILD.gn b/chrome/browser/browseros/bundled_extensions/BUILD.gn
+index dcc0720..e033d85 100644
+--- a/chrome/browser/browseros/bundled_extensions/BUILD.gn
++++ b/chrome/browser/browseros/bundled_extensions/BUILD.gn
+@@ -13,17 +13,23 @@ import("//chrome/browser/browseros/buildflags.gni")
+ # 3. Add the .crx file to the sources list below
+ # 4. Ensure the extension's manifest.json has an update_url for future updates
+ 
+-_bundled_extensions_sources = [
+-  "bundled_extensions.json",
+-  "adlpneommgkgeanpaekgoaolcpncohkf.crx",  # Bug Reporter
+-]
++_bundled_extensions_sources = [ "bundled_extensions.json" ]
++
++if (!browseros_is_husk) {
++  _bundled_extensions_sources +=
++      [ "adlpneommgkgeanpaekgoaolcpncohkf.crx" ]  # Bug Reporter
++}
+ 
+ if (browseros_allow_runtime_product_override || browseros_product_browseros) {
+   _bundled_extensions_sources +=
+       [ "bflpfmnmnokmjhmgnolecpppdbdophmk.crx" ]  # Agent
+ }
+ 
+-if (browseros_allow_runtime_product_override || browseros_product_browserclaw) {
++if (browseros_is_husk) {
++  _bundled_extensions_sources +=
++      [ "mpgccnbamihklmidnpgofjbaijlkmlgj.crx" ]  # Husk app
++} else if (browseros_allow_runtime_product_override ||
++           browseros_product_browserclaw) {
+   _bundled_extensions_sources +=
+       [ "pjimfkbpehlcllblajnpfamdfjhhlgkc.crx" ]  # BrowserClaw
+ }
+diff --git a/chrome/browser/browseros/core/browseros_constants.h b/chrome/browser/browseros/core/browseros_constants.h
+index e7b9a3a..8975165 100644
+--- a/chrome/browser/browseros/core/browseros_constants.h
++++ b/chrome/browser/browseros/core/browseros_constants.h
+@@ -11,6 +11,8 @@
+ #include <vector>
+ 
+ #include "base/command_line.h"
++#include "build/buildflag.h"
++#include "chrome/browser/browseros/buildflags.h"
+ #include "chrome/browser/browseros/core/browseros_product.h"
+ #include "chrome/browser/browseros/core/browseros_switches.h"
+ 
+@@ -31,8 +33,13 @@ inline constexpr char kAgentExtensionId[] = "bflpfmnmnokmjhmgnolecpppdbdophmk";
+ inline constexpr char kBugReporterExtensionId[] =
+     "adlpneommgkgeanpaekgoaolcpncohkf";
+ 
++#if BUILDFLAG(BROWSEROS_IS_HUSK)
++inline constexpr char kBrowserClawExtensionId[] =
++    "mpgccnbamihklmidnpgofjbaijlkmlgj";  // Husk app
++#else
+ inline constexpr char kBrowserClawExtensionId[] =
+     "pjimfkbpehlcllblajnpfamdfjhhlgkc";
++#endif
+ 
+ inline constexpr char kBrowserOSUpdateUrl[] =
+     "https://cdn.browseros.com/extensions/update-manifest.xml";
+diff --git a/components/os_crypt/common/BUILD.gn b/components/os_crypt/common/BUILD.gn
+index cd8867b..2cae70d 100644
+--- a/components/os_crypt/common/BUILD.gn
++++ b/components/os_crypt/common/BUILD.gn
+@@ -23,7 +23,10 @@ group("crypto_lib") {
+ # the browser, without depending on the browser implementation target.
+ buildflag_header("browseros_product_buildflags") {
+   header = "browseros_product_buildflags.h"
+-  flags = [ "BROWSEROS_PRODUCT_BROWSERCLAW=$browseros_product_browserclaw" ]
++  flags = [
++    "BROWSEROS_PRODUCT_BROWSERCLAW=$browseros_product_browserclaw",
++    "BROWSEROS_IS_HUSK=$browseros_is_husk",
++  ]
+ }
+ 
+ if (is_apple) {
+diff --git a/components/os_crypt/common/keychain_password_mac.mm b/components/os_crypt/common/keychain_password_mac.mm
+index 6422141..4e9d548 100644
+--- a/components/os_crypt/common/keychain_password_mac.mm
++++ b/components/os_crypt/common/keychain_password_mac.mm
+@@ -36,7 +36,10 @@
+ const char kDefaultServiceName[] = "Chrome Safe Storage";
+ const char kDefaultAccountName[] = "Chrome";
+ #else
+-#if BUILDFLAG(BROWSEROS_PRODUCT_BROWSERCLAW)
++#if BUILDFLAG(BROWSEROS_IS_HUSK)
++const char kDefaultServiceName[] = "Husk Safe Storage";
++const char kDefaultAccountName[] = "Husk";
++#elif BUILDFLAG(BROWSEROS_PRODUCT_BROWSERCLAW)
+ const char kDefaultServiceName[] = "BrowserClaw Safe Storage";
+ const char kDefaultAccountName[] = "BrowserClaw";
+ #else
+diff --git a/components/os_crypt/common/keychain_password_mac_unittest.mm b/components/os_crypt/common/keychain_password_mac_unittest.mm
+index 64d5477..888c196 100644
+--- a/components/os_crypt/common/keychain_password_mac_unittest.mm
++++ b/components/os_crypt/common/keychain_password_mac_unittest.mm
+@@ -102,6 +102,9 @@
+ #if BUILDFLAG(GOOGLE_CHROME_BRANDING)
+   EXPECT_EQ("Chrome Safe Storage", KeychainPassword::GetServiceName());
+   EXPECT_EQ("Chrome", KeychainPassword::GetAccountName());
++#elif BUILDFLAG(BROWSEROS_IS_HUSK)
++  EXPECT_EQ("Husk Safe Storage", KeychainPassword::GetServiceName());
++  EXPECT_EQ("Husk", KeychainPassword::GetAccountName());
+ #elif BUILDFLAG(BROWSEROS_PRODUCT_BROWSERCLAW)
+   EXPECT_EQ("BrowserClaw Safe Storage", KeychainPassword::GetServiceName());
+   EXPECT_EQ("BrowserClaw", KeychainPassword::GetAccountName());

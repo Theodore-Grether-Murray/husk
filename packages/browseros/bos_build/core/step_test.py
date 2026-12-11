@@ -34,6 +34,7 @@ class RegistryContentTest(unittest.TestCase):
                 "string_replaces",
                 "series_patches",
                 "patches",
+                "husk_patches",  # Husk fork
                 "configure",
                 "compile",
                 "merge_universal",
@@ -62,6 +63,7 @@ class RegistryContentTest(unittest.TestCase):
                 "chromium_replace",
                 "string_replaces",
                 "patches",
+                "husk_patches",  # Husk fork
                 "configure",
             ],
         )

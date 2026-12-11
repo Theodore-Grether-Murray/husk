@@ -21,4 +21,5 @@ HUSK_PRODUCT = ProductDescriptor.define(
     required_extensions=((HUSK_EXTENSION_ID, "Husk app"),),
     gn_product="browserclaw",
     server_bundle_ids=("browserclaw-server",),
+    extra_gn_args=('browseros_product_dir_name_override = "Husk"',),
 )

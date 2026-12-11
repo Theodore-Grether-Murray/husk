@@ -122,4 +122,4 @@ download_operations:
     r2_key: "claw-onboard/prod-resources/latest/browseros-claw-onboard-resources.zip"
     destination: "resources/binaries/browseros_onboarding"
     download_type: "artifact_zip"
-    product: "browserclaw"
+    product: ["browserclaw", "husk"]  # Husk fork

@@ -458,7 +458,9 @@ class CopyResourcesTest(unittest.TestCase):
         self.assertTrue(server_ops)
         for op in server_ops:
             with self.subTest(name=op["name"]):
-                self.assertIn(op["product"], ("browseros", "browserclaw"))
+                self.assertIn(
+                    op["product"], ("browseros", "browserclaw", ["browserclaw", "husk"])
+                )  # Husk fork
                 self.assertTrue(op["managed"])
                 self.assertTrue(op["required"])
 

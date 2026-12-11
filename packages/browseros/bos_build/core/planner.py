@@ -120,6 +120,8 @@ def plan(switches: Switches, arch: str, platform: Optional[str] = None) -> List[
         steps = _plan_debug(switches, platform)
     else:
         steps = _plan_release(switches, platform)
+    if switches.product == "husk" and "patches" in steps:  # Husk fork
+        steps.insert(steps.index("patches") + 1, "husk_patches")
     return _apply_skip(steps, switches.skip)
 
 

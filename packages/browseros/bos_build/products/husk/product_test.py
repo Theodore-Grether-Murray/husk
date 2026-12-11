@@ -31,3 +31,32 @@ class HuskProductTest(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class HuskGnArgsTest(unittest.TestCase):
+    def _ctx(self, build_type):
+        from pathlib import Path
+
+        from bos_build.core.context import Context
+        from bos_build.lib.paths import get_package_root
+
+        return Context(
+            root_dir=get_package_root(),
+            chromium_src=Path("/nonexistent-src"),
+            architecture="arm64",
+            build_type=build_type,
+            product=PRODUCTS["husk"],
+        )
+
+    def test_husk_gn_args_select_neo_with_husk_identity(self):
+        for build_type in ("debug", "release"):
+            with self.subTest(build_type=build_type):
+                args = self._ctx(build_type).get_product_gn_args()
+                self.assertIn('browseros_product = "browserclaw"', args)
+                self.assertIn('browseros_product_dir_name_override = "Husk"', args)
+
+    def test_other_products_get_no_husk_override(self):
+        from bos_build.core.products import get_product_descriptor
+
+        for pid in ("browseros", "browserclaw"):
+            self.assertEqual(get_product_descriptor(pid).extra_gn_args, ())
