@@ -5,3 +5,4 @@
 github\.com/browseros-ai/BrowserOS(/blob|/tree)?[^/]*LICENSE  # licence/credits link required by AGPL
 browseros-claw-server                             # internal server binary name, Activity Monitor only (decided in Plan 1)
 chrome\.browserOS|browserOS\.                     # internal extension API namespace, never shown
+nikhil@browseros\.com                             # contact in Chromium traffic-annotation metadata, never shown to users

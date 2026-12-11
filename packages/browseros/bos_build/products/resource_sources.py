@@ -31,6 +31,15 @@ SOURCE_RESOURCES = {
         extension_name="browserclaw",
         onboarding_component="claw-onboard",
     ),
+    # Husk fork: neo's server and onboarding, Husk's own app extension, no bug reporter.
+    "husk": SourceResources(
+        product_id="husk",
+        server_component="claw-server-rust",
+        extension_component="husk",
+        extension_name="husk",
+        onboarding_component="claw-onboard",
+        external_extension_names=(),
+    ),
 }
 
 

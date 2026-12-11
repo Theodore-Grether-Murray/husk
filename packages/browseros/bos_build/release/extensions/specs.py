@@ -19,6 +19,7 @@ from ...core.products import (
     BROWSEROS_BUG_REPORTER_EXTENSION_ID,
     BROWSEROS_CONTROLLER_EXTENSION_ID,
     BROWSERCLAW_EXTENSION_ID,
+    HUSK_EXTENSION_ID,
 )
 
 
@@ -132,6 +133,19 @@ EXTENSION_SPECS: Tuple[ExtensionSpec, ...] = (
             "NODE_ENV",
         ),
         required_env=("VITE_CLAW_POSTHOG_KEY",),
+        env_dir="apps/claw-app",
+    ),
+    # Husk fork: the neo app built as Husk (own name, key and update feed; no analytics).
+    ExtensionSpec(
+        name="husk",
+        source=InRepoSource(path="packages/browseros-agent"),
+        pre_build="bun ci",
+        build="VITE_HUSK=1 bun run --filter @browseros/claw-app build",
+        dist_path="apps/claw-app/dist/chrome-mv3",
+        manifest_path="apps/claw-app/package.json",
+        extension_id=HUSK_EXTENSION_ID,
+        signing_key_env="HUSK_EXTENSION_KEY",
+        env=("NODE_ENV",),
         env_dir="apps/claw-app",
     ),
 )

@@ -1,0 +1,83 @@
+diff --git a/chrome/browser/browseros/core/browseros_constants.h b/chrome/browser/browseros/core/browseros_constants.h
+index 8975165..ff92e3f 100644
+--- a/chrome/browser/browseros/core/browseros_constants.h
++++ b/chrome/browser/browseros/core/browseros_constants.h
+@@ -24,9 +24,9 @@ inline bool IsURLOverridesDisabled() {
+ }
+ 
+ inline constexpr char kBrowserOSConfigUrl[] =
+-    "https://cdn.browseros.com/extensions/extensions.json";
++    "https://cdn.huskbrowser.com/extensions/extensions.json";
+ inline constexpr char kBrowserOSAlphaConfigUrl[] =
+-    "https://cdn.browseros.com/extensions/extensions.alpha.json";
++    "https://cdn.huskbrowser.com/extensions/extensions.alpha.json";
+ 
+ inline constexpr char kAgentExtensionId[] = "bflpfmnmnokmjhmgnolecpppdbdophmk";
+ 
+@@ -42,9 +42,9 @@ inline constexpr char kBrowserClawExtensionId[] =
+ #endif
+ 
+ inline constexpr char kBrowserOSUpdateUrl[] =
+-    "https://cdn.browseros.com/extensions/update-manifest.xml";
++    "https://cdn.huskbrowser.com/extensions/update-manifest.xml";
+ inline constexpr char kBrowserOSAlphaUpdateUrl[] =
+-    "https://cdn.browseros.com/extensions/update-manifest.alpha.xml";
++    "https://cdn.huskbrowser.com/extensions/update-manifest.alpha.xml";
+ 
+ inline constexpr char kBrowserOSHost[] = "browseros";
+ 
+diff --git a/chrome/browser/browseros/server/browseros_server_config.cc b/chrome/browser/browseros/server/browseros_server_config.cc
+index c383a43..9f4a8c2 100644
+--- a/chrome/browser/browseros/server/browseros_server_config.cc
++++ b/chrome/browser/browseros/server/browseros_server_config.cc
+@@ -21,8 +21,8 @@ constexpr ManagedServerDescriptor kBrowserOSServerDescriptor = {
+     {
+         // Empty state dir keeps the legacy .browseros/current_version layout.
+         FILE_PATH_LITERAL(""),
+-        "https://cdn.browseros.com/appcast-server.xml",
+-        "https://cdn.browseros.com/appcast-server.alpha.xml",
++        "https://cdn.huskbrowser.com/appcast-server.xml",
++        "https://cdn.huskbrowser.com/appcast-server.alpha.xml",
+         "/status",
+     },
+ };
+@@ -38,8 +38,8 @@ constexpr ManagedServerDescriptor kBrowserClawServerDescriptor = {
+     {
+         // Isolate Claw OTA state under .browseros/BrowserClawServer/.
+         FILE_PATH_LITERAL("BrowserClawServer"),
+-        "https://cdn.browseros.com/appcast-claw-server.xml",
+-        "https://cdn.browseros.com/appcast-claw-server.alpha.xml",
++        "https://cdn.huskbrowser.com/appcast-server.xml",
++        "https://cdn.huskbrowser.com/appcast-server.alpha.xml",
+         // Claw does not expose the {can_update} readiness contract yet; empty
+         // skips readiness and restarts after verification.
+         "",
+diff --git a/chrome/browser/mac/sparkle_glue.mm b/chrome/browser/mac/sparkle_glue.mm
+index b0a5361..08691c2 100644
+--- a/chrome/browser/mac/sparkle_glue.mm
++++ b/chrome/browser/mac/sparkle_glue.mm
+@@ -29,9 +29,8 @@
+ NSString* GetArchitectureSpecificFeedURL() {
+   // Feed keys are owned by release/feeds/spec.py (_BROWSER_FEED_SLUGS) in
+   // the BrowserOS repo; keep the two in lockstep.
+-  const char* base_url = browseros::IsBrowserClawProduct()
+-                             ? "https://cdn.browseros.com/appcast-claw"
+-                             : "https://cdn.browseros.com/appcast";
++  // Husk fork: Husk's own Sparkle feed (feed keys from Husk's release tooling).
++  const char* base_url = "https://cdn.huskbrowser.com/appcast";
+ 
+   if (base::SysInfo::OperatingSystemArchitecture() == "x86_64") {
+     return [NSString stringWithFormat:@"%s-x86_64.xml", base_url];
+diff --git a/chrome/browser/resources/settings/about_page/about_page.ts b/chrome/browser/resources/settings/about_page/about_page.ts
+index 26676cc..c930730 100644
+--- a/chrome/browser/resources/settings/about_page/about_page.ts
++++ b/chrome/browser/resources/settings/about_page/about_page.ts
+@@ -222,7 +222,7 @@ export class SettingsAboutPageElement extends SettingsAboutPageElementBase
+   }
+ 
+   protected onHelpClick_() {
+-    window.open('http://docs.browseros.com/');
++    window.open('https://huskbrowser.com/help');
+   }
+ 
+   protected onRelaunchClick_() {

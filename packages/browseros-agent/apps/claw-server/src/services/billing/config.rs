@@ -49,6 +49,9 @@ impl BillingConfig {
     /// The gateway this build uses, or `None` when it has no billing.
     #[must_use]
     pub fn for_build(dev_mode: bool) -> Option<Self> {
+        if cfg!(feature = "husk") {
+            return None; // Husk fork
+        }
         if cfg!(feature = "billing-staging") {
             return STAGING_GATEWAY.and_then(|gateway| from_constants(gateway, true));
         }
@@ -138,7 +141,7 @@ mod tests {
         assert!(config.trusted_key("dev-1").is_none());
     }
 
-    #[cfg(not(feature = "billing-staging"))]
+    #[cfg(not(any(feature = "billing-staging", feature = "husk")))]
     #[test]
     fn dev_mode_uses_the_local_gateway_and_trusts_only_dev_1() {
         let Some(config) = BillingConfig::for_build(true) else {
@@ -150,7 +153,7 @@ mod tests {
         assert!(config.trusted_key("prod-2026-10").is_none());
     }
 
-    #[cfg(not(feature = "billing-staging"))]
+    #[cfg(not(any(feature = "billing-staging", feature = "husk")))]
     #[test]
     fn a_release_build_uses_the_production_gateway_and_trusts_only_its_key() {
         let Some(config) = BillingConfig::for_build(false) else {

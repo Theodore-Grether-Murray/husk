@@ -548,7 +548,7 @@ class BuildPipelineTest(unittest.TestCase):
         release = steps[0]
         self.assertIsInstance(release, ExtensionReleaseModule)
         self.assertEqual(
-            release.names, ("agent", "controller", "bugreporter", "browserclaw")
+            release.names, ("agent", "controller", "bugreporter", "browserclaw", "husk")  # Husk fork
         )
 
     def test_dash_prefixed_branch_rejected_at_assembly(self):

@@ -152,6 +152,8 @@ def server_build_command(
             target.cargo_triple,
             "--manifest-path",
             str(agent_root / "Cargo.toml"),
+            # Husk fork: no BrowserOS billing gateway in Husk's server.
+            *(("--features", "husk") if product == "husk" else ()),
         ),
         binary,
     )

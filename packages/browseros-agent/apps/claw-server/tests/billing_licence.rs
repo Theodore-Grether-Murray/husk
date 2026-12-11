@@ -279,7 +279,8 @@ fn unpaid_and_none_unlock_nothing() -> anyhow::Result<()> {
 }
 
 // A staging build's dev mode uses the staging gateway, whose key the billing config tests check.
-#[cfg(not(feature = "billing-staging"))]
+// Husk builds have no gateway at all.
+#[cfg(not(any(feature = "billing-staging", feature = "husk")))]
 #[test]
 fn the_local_gateways_dev_key_is_the_one_compiled_in() -> anyhow::Result<()> {
     let Some(config) = BillingConfig::for_build(true) else {

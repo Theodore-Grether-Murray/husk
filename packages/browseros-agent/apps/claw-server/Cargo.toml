@@ -69,6 +69,8 @@ neo-server.workspace = true
 [features]
 # Points billing at the staging gateway. Never enabled for a shipped build.
 billing-staging = []
+# Husk fork: no BrowserOS billing gateway in any mode (Husk Cloud replaces it later).
+husk = []
 
 [dev-dependencies]
 syn = { version = "2", features = ["full", "visit"] }

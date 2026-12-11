@@ -8,6 +8,7 @@ from ...core.products import (
     BROWSEROS_BUG_REPORTER_EXTENSION_ID,
     BROWSEROS_CONTROLLER_EXTENSION_ID,
     BROWSERCLAW_EXTENSION_ID,
+    HUSK_EXTENSION_ID,
 )
 from ...lib.paths import get_package_root
 from ..feeds.spec import EXTENSIONS as FEED_EXTENSIONS
@@ -24,6 +25,7 @@ PRODUCT_IDS = {
     BROWSEROS_BUG_REPORTER_EXTENSION_ID,
     BROWSEROS_CONTROLLER_EXTENSION_ID,
     BROWSERCLAW_EXTENSION_ID,
+    HUSK_EXTENSION_ID,  # Husk fork
 }
 
 
@@ -31,7 +33,7 @@ class SpecTableTest(unittest.TestCase):
     def test_table_holds_exactly_the_four_extensions(self):
         self.assertEqual(
             {spec.name for spec in EXTENSION_SPECS},
-            {"agent", "controller", "bugreporter", "browserclaw"},
+            {"agent", "controller", "bugreporter", "browserclaw", "husk"},  # Husk fork
         )
 
     def test_names_ids_and_signing_envs_are_unique(self):
