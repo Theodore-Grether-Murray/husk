@@ -46,6 +46,17 @@ are in `docs/husk/`.
 | `packages/browseros-agent/apps/claw-app/wxt.config.ts` | Husk name, key, update URL when `VITE_HUSK=1` |
 | `packages/browseros-agent/apps/claw-app/modules/analytics/posthog-config.ts` | no PostHog key in Husk builds |
 | `packages/browseros-agent/apps/claw-app/screens/settings/HelpSettings.tsx` | Husk help link |
+| `packages/browseros-agent/apps/claw-server/src/config.rs` | `husk` feature: state in `~/.husk` / `~/.husk-dev` |
+| `packages/browseros-agent/apps/claw-server/src/api/http/mod.rs`, `src/services/extension_updates.rs` | `husk` feature: trust Husk's extension ID |
+| `packages/browseros-agent/apps/claw-server/tests/{billing_routes,cockpit_screencasts,canonical_routes,extension_updates}.rs` | extension ID per build |
+
+Husk-only new files inside upstream folders (no merge conflicts, listed for completeness):
+`apps/claw-app/lib/husk.ts`, `apps/claw-app/modules/analytics/posthog-config.husk.test.ts`,
+`apps/claw-server/tests/husk_billing.rs`, `packages/browseros/bos_build/products/husk/*`.
+
+Husk vs BrowserOS neo on one Mac: state `~/.husk` (neo `~/.browserclaw`), ports CDP 9120 / proxy 9020 /
+HTTPS 9021 / server 9220 (neo 9110 / 9010 / 9011 / 9210), keychain "Husk Safe Storage", extension
+`mpgccnbamihklmidnpgofjbaijlkmlgj`. Chromium patch 0003 sets the first two; the `husk` cargo feature matches them.
 
 **Note on Chromium version:** upstream ships neo releases on Chromium 158 built from a patch
 package that isn't in the public repo (`--patch-root`). The public patches target Chromium 155.

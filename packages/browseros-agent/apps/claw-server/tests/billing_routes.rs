@@ -26,7 +26,11 @@ use tempfile::TempDir;
 use tokio_util::sync::CancellationToken;
 use tower::ServiceExt;
 
+#[cfg(not(feature = "husk"))]
 const EXTENSION_ORIGIN: &str = "chrome-extension://pjimfkbpehlcllblajnpfamdfjhhlgkc";
+// Husk fork: Husk's app extension.
+#[cfg(feature = "husk")]
+const EXTENSION_ORIGIN: &str = "chrome-extension://mpgccnbamihklmidnpgofjbaijlkmlgj";
 
 struct Computer {
     router: Router,

@@ -24,7 +24,11 @@ pub const SESSION_COMPLETE_IDLE: Duration = Duration::from_secs(5 * 60);
 pub const MCP_TRANSPORT_IDLE: Duration = Duration::from_secs(24 * 60 * 60);
 const DEFAULT_SESSION_SWEEP_INTERVAL_MS: u64 = 60 * 1000;
 const DEFAULT_REPLAY_RETENTION_DAYS: u64 = 7;
+// Husk fork: Husk keeps its state in ~/.husk so it never shares files with BrowserOS neo.
+#[cfg(not(feature = "husk"))]
 const BROWSERCLAW_DIR_NAME: &str = ".browserclaw";
+#[cfg(feature = "husk")]
+const BROWSERCLAW_DIR_NAME: &str = ".husk";
 /// Developer assertion of the native BrowserOS version for builds whose launch config does
 /// not carry a usable one (dev/dogfood sidecars, stale local stamps). Logged at startup.
 pub const NATIVE_VERSION_ENV: &str = "CLAW_NATIVE_BROWSEROS_VERSION";
@@ -39,7 +43,10 @@ const PLAYWRIGHT_ENGINE_BUILT: bool = cfg!(unix);
 /// mode's defaults. Once set, the file must exist: a mistyped mount path would otherwise fall
 /// back to the defaults without a word.
 pub const BEHAVIOR_FILE_ENV: &str = "BROWSERCLAW_CONFIG_FILE";
+#[cfg(not(feature = "husk"))]
 const DEV_BROWSERCLAW_DIR_NAME: &str = ".browserclaw-dev";
+#[cfg(feature = "husk")]
+const DEV_BROWSERCLAW_DIR_NAME: &str = ".husk-dev";
 
 #[derive(Debug, Parser)]
 #[command(name = "browseros-claw-server-rs")]
@@ -575,11 +582,19 @@ mod tests {
 
         let debug_cfg = Config::load_with_env_and_default_dev_mode(&config_path, &env, true)?;
         assert!(debug_cfg.dev_mode);
-        assert!(debug_cfg.browserclaw_dir.ends_with(".browserclaw-dev"));
+        assert!(
+            debug_cfg
+                .browserclaw_dir
+                .ends_with(super::DEV_BROWSERCLAW_DIR_NAME)
+        );
 
         let release_cfg = Config::load_with_env_and_default_dev_mode(&config_path, &env, false)?;
         assert!(!release_cfg.dev_mode);
-        assert!(release_cfg.browserclaw_dir.ends_with(".browserclaw"));
+        assert!(
+            release_cfg
+                .browserclaw_dir
+                .ends_with(super::BROWSERCLAW_DIR_NAME)
+        );
         Ok(())
     }
 
@@ -593,14 +608,22 @@ mod tests {
         let env = ConfigEnv::with_vars(vars, dir.path().join("home"));
         let release_cfg = Config::load_with_env_and_default_dev_mode(&config_path, &env, false)?;
         assert!(!release_cfg.dev_mode);
-        assert!(release_cfg.browserclaw_dir.ends_with(".browserclaw"));
+        assert!(
+            release_cfg
+                .browserclaw_dir
+                .ends_with(super::BROWSERCLAW_DIR_NAME)
+        );
 
         let mut vars = BTreeMap::new();
         vars.insert("NODE_ENV".to_string(), "production".to_string());
         let env = ConfigEnv::with_vars(vars, dir.path().join("home"));
         let debug_cfg = Config::load_with_env_and_default_dev_mode(&config_path, &env, true)?;
         assert!(debug_cfg.dev_mode);
-        assert!(debug_cfg.browserclaw_dir.ends_with(".browserclaw-dev"));
+        assert!(
+            debug_cfg
+                .browserclaw_dir
+                .ends_with(super::DEV_BROWSERCLAW_DIR_NAME)
+        );
         Ok(())
     }
 
@@ -613,13 +636,21 @@ mod tests {
         fs::write(&prod_config_path, r#"{"flags":{"devMode":false}}"#)?;
         let prod_cfg = Config::load_with_env_and_default_dev_mode(&prod_config_path, &env, true)?;
         assert!(!prod_cfg.dev_mode);
-        assert!(prod_cfg.browserclaw_dir.ends_with(".browserclaw"));
+        assert!(
+            prod_cfg
+                .browserclaw_dir
+                .ends_with(super::BROWSERCLAW_DIR_NAME)
+        );
 
         let dev_config_path = dir.path().join("dev-sidecar.json");
         fs::write(&dev_config_path, r#"{"flags":{"devMode":true}}"#)?;
         let dev_cfg = Config::load_with_env_and_default_dev_mode(&dev_config_path, &env, false)?;
         assert!(dev_cfg.dev_mode);
-        assert!(dev_cfg.browserclaw_dir.ends_with(".browserclaw-dev"));
+        assert!(
+            dev_cfg
+                .browserclaw_dir
+                .ends_with(super::DEV_BROWSERCLAW_DIR_NAME)
+        );
         Ok(())
     }
 
@@ -726,6 +757,27 @@ mod tests {
         Ok(())
     }
 
+    // Husk fork: Husk's server keeps its state apart from BrowserOS neo's on the same Mac.
+    #[cfg(feature = "husk")]
+    #[test]
+    fn husk_uses_its_own_state_directories() -> anyhow::Result<()> {
+        let dir = tempdir()?;
+        let home = dir.path().join("home");
+        for (dev, name) in [(false, ".husk"), (true, ".husk-dev")] {
+            let config_path = dir.path().join(format!("sidecar-{dev}.json"));
+            fs::write(
+                &config_path,
+                format!(r#"{{"ports":{{}},"flags":{{"devMode":{dev}}}}}"#),
+            )?;
+            let cfg = Config::load_with_env(
+                &config_path,
+                &ConfigEnv::with_vars(BTreeMap::new(), home.clone()),
+            )?;
+            assert_eq!(cfg.browserclaw_dir, home.join(name));
+        }
+        Ok(())
+    }
+
     #[test]
     fn blank_browserclaw_dir_override_is_ignored() -> anyhow::Result<()> {
         let dir = tempdir()?;
@@ -756,7 +808,10 @@ mod tests {
         assert_eq!(cfg.server_port, 9300);
         assert_eq!(cfg.cdp_port, 49338);
         assert_eq!(cfg.proxy_port, Some(9444));
-        assert!(cfg.browserclaw_dir.ends_with(".browserclaw-dev"));
+        assert!(
+            cfg.browserclaw_dir
+                .ends_with(super::DEV_BROWSERCLAW_DIR_NAME)
+        );
         assert_eq!(cfg.public_mcp_url(), "http://127.0.0.1:9444/mcp");
         // Proxy configured: the source of truth is the proxy port.
         assert_eq!(cfg.public_base_url(), "http://127.0.0.1:9444");

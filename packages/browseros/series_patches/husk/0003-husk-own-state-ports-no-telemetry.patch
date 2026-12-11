@@ -1,0 +1,61 @@
+diff --git a/chrome/browser/browseros/core/browseros_product_state.cc b/chrome/browser/browseros/core/browseros_product_state.cc
+index 2e72060..453fe6c 100644
+--- a/chrome/browser/browseros/core/browseros_product_state.cc
++++ b/chrome/browser/browseros/core/browseros_product_state.cc
+@@ -22,8 +22,9 @@ constexpr base::cstring_view kBrowserClawDirectoryEnvironment =
+     "BROWSERCLAW_DIR";
+ constexpr base::FilePath::StringViewType kBrowserOSDirectoryName =
+     FILE_PATH_LITERAL(".browseros");
++// Husk fork: Husk's state lives in ~/.husk, apart from BrowserOS neo's.
+ constexpr base::FilePath::StringViewType kBrowserClawDirectoryName =
+-    FILE_PATH_LITERAL(".browserclaw");
++    FILE_PATH_LITERAL(".husk");
+ 
+ base::cstring_view GetDirectoryEnvironmentName(Product product) {
+   return product == Product::kBrowserClaw ? kBrowserClawDirectoryEnvironment
+diff --git a/chrome/browser/browseros/metrics/browseros_metrics_service.cc b/chrome/browser/browseros/metrics/browseros_metrics_service.cc
+index 97180c8..24114d9 100644
+--- a/chrome/browser/browseros/metrics/browseros_metrics_service.cc
++++ b/chrome/browser/browseros/metrics/browseros_metrics_service.cc
+@@ -34,8 +34,8 @@ namespace {
+ 
+ constexpr std::string_view kBrowserOSPostHogApiKey =
+     "phc_PRrpVnBMVJgUumvaXzUnwKZ1dDs3L8MSICLhTdnc8jC";
+-constexpr std::string_view kBrowserClawPostHogApiKey =
+-    "phc_mafRaZD4djbUnfNzKx9iKWyzW583UAbmZGepvxDiPcZx";
++// Husk fork: no BrowserOS telemetry. An empty key turns capture off below.
++constexpr std::string_view kBrowserClawPostHogApiKey = "";
+ constexpr char kPostHogEndpoint[] = "https://us.i.posthog.com/i/v0/e/";
+ constexpr size_t kMaxUploadSize = 256 * 1024;
+ constexpr size_t kMaxPendingEvents = 256;
+@@ -121,6 +121,10 @@ void BrowserOSMetricsService::CaptureEvent(std::string event_name,
+     LOG(WARNING) << "browseros: Attempted to capture event with empty name";
+     return;
+   }
++  // Husk fork: a product with no analytics key sends nothing.
++  if (GetPostHogApiKey(product_).empty()) {
++    return;
++  }
+ 
+   if (!installation_load_complete_) {
+     if (pending_events_.size() >= kMaxPendingEvents) {
+diff --git a/chrome/browser/browseros/server/browseros_server_prefs.h b/chrome/browser/browseros/server/browseros_server_prefs.h
+index 4e88e04..c3f95c3 100644
+--- a/chrome/browser/browseros/server/browseros_server_prefs.h
++++ b/chrome/browser/browseros/server/browseros_server_prefs.h
+@@ -13,10 +13,11 @@ namespace browseros_server {
+ 
+ // Default ports for the baked server product.
+ #if BUILDFLAG(BROWSEROS_PRODUCT_BROWSERCLAW)
+-inline constexpr int kDefaultCDPPort = 9110;
+-inline constexpr int kDefaultProxyPort = 9010;
+-inline constexpr int kDefaultProxyHttpsPort = 9011;
+-inline constexpr int kDefaultServerPort = 9210;
++// Husk fork: Husk's own defaults, so it and BrowserOS neo never race for a port.
++inline constexpr int kDefaultCDPPort = 9120;
++inline constexpr int kDefaultProxyPort = 9020;
++inline constexpr int kDefaultProxyHttpsPort = 9021;
++inline constexpr int kDefaultServerPort = 9220;
+ #else
+ inline constexpr int kDefaultCDPPort = 9100;
+ inline constexpr int kDefaultProxyPort = 9000;

@@ -21,7 +21,11 @@ use tokio_tungstenite::{
 };
 use tokio_util::sync::CancellationToken;
 
+#[cfg(not(feature = "husk"))]
 const EXTENSION_ORIGIN: &str = "chrome-extension://pjimfkbpehlcllblajnpfamdfjhhlgkc";
+// Husk fork: Husk's app extension.
+#[cfg(feature = "husk")]
+const EXTENSION_ORIGIN: &str = "chrome-extension://mpgccnbamihklmidnpgofjbaijlkmlgj";
 
 struct TestServer {
     url: String,

@@ -351,7 +351,11 @@ fn is_plan_path(path: &str) -> bool {
 }
 
 /// Stable origin derived from claw-app's manifest signing key.
+#[cfg(not(feature = "husk"))]
 const BROWSERCLAW_EXTENSION_ORIGIN: &str = "chrome-extension://pjimfkbpehlcllblajnpfamdfjhhlgkc";
+/// Husk fork: Husk builds claw-app with Husk's own signing key, so its origin differs.
+#[cfg(feature = "husk")]
+const BROWSERCLAW_EXTENSION_ORIGIN: &str = "chrome-extension://mpgccnbamihklmidnpgofjbaijlkmlgj";
 
 fn trusted_recording_origin(headers: &axum::http::HeaderMap) -> bool {
     match headers
@@ -406,5 +410,28 @@ fn trusted_extension_origin(headers: &axum::http::HeaderMap) -> bool {
             .get("sec-fetch-site")
             .is_none_or(|value| value.as_bytes() == b"none"),
         Some(_) => false,
+    }
+}
+
+// Husk fork: Husk's own app extension must be trusted, and neo's must not be.
+#[cfg(all(test, feature = "husk"))]
+mod husk_origin_tests {
+    use super::{trusted_extension_origin, trusted_recording_origin};
+    use axum::http::{HeaderMap, HeaderValue, header};
+
+    fn from(origin: &'static str) -> HeaderMap {
+        let mut headers = HeaderMap::new();
+        headers.insert(header::ORIGIN, HeaderValue::from_static(origin));
+        headers
+    }
+
+    #[test]
+    fn husk_app_origin_is_trusted() {
+        let husk = from("chrome-extension://mpgccnbamihklmidnpgofjbaijlkmlgj");
+        assert!(trusted_extension_origin(&husk));
+        assert!(trusted_recording_origin(&husk));
+        let neo = from("chrome-extension://pjimfkbpehlcllblajnpfamdfjhhlgkc");
+        assert!(!trusted_extension_origin(&neo));
+        assert!(!trusted_recording_origin(&neo));
     }
 }

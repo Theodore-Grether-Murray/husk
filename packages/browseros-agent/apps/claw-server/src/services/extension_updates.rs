@@ -14,7 +14,11 @@ use tokio::{
 };
 use tokio_util::sync::CancellationToken;
 
+#[cfg(not(feature = "husk"))]
 const EXTENSION_ID: &str = "pjimfkbpehlcllblajnpfamdfjhhlgkc";
+// Husk fork: Husk's app extension ID (from Husk's signing key).
+#[cfg(feature = "husk")]
+const EXTENSION_ID: &str = "mpgccnbamihklmidnpgofjbaijlkmlgj";
 const API_SOURCE: &str = include_str!("../../../../contracts/extension-updates/api.js");
 const POLL: Duration = Duration::from_secs(30);
 const GRACE_MS: u64 = 30_000;
@@ -267,4 +271,13 @@ async fn detach_worker(browser: &BrowserSession, session: &SessionId) {
         ),
     )
     .await;
+}
+
+// Husk fork: the update coordinator looks for Husk's own app extension.
+#[cfg(all(test, feature = "husk"))]
+mod husk_extension_id_tests {
+    #[test]
+    fn watches_the_husk_app_extension() {
+        assert_eq!(super::EXTENSION_ID, "mpgccnbamihklmidnpgofjbaijlkmlgj");
+    }
 }

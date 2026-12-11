@@ -19,7 +19,11 @@ fn lock<T>(mutex: &Mutex<T>) -> MutexGuard<'_, T> {
     }
 }
 
+#[cfg(not(feature = "husk"))]
 const ID: &str = "pjimfkbpehlcllblajnpfamdfjhhlgkc";
+// Husk fork: Husk's app extension.
+#[cfg(feature = "husk")]
+const ID: &str = "mpgccnbamihklmidnpgofjbaijlkmlgj";
 struct Fixture {
     status: Mutex<Value>,
     workers: Mutex<Vec<Value>>,
