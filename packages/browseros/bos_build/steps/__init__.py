@@ -17,7 +17,10 @@ from .resources.chromium_replace import ChromiumReplaceModule
 from .resources.string_replaces import StringReplacesModule
 from .patches.series_patches import SeriesPatchesModule
 from .patches.patches import PatchesModule
+from ..core.step import step as _register_step  # Husk fork
 from ..products.husk.husk_patches import HuskPatchesModule  # Husk fork
+
+_register_step("husk_patches", phase="prep")(HuskPatchesModule)  # Husk fork
 from .setup.configure import ConfigureModule
 from .compile.standard import CompileModule
 from .compile.universal import MergeUniversalModule

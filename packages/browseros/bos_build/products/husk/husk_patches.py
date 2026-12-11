@@ -11,7 +11,7 @@ import subprocess
 from pathlib import Path
 
 from ...core.context import Context
-from ...core.step import Step, ValidationError, step
+from ...core.step import Step, ValidationError
 from ...lib.utils import log_info, log_success
 
 
@@ -42,7 +42,8 @@ def apply_husk_series(husk_dir: Path, chromium_src: Path) -> list[Path]:
     return applied
 
 
-@step("husk_patches", phase="prep")
+# Registered as "husk_patches" (phase prep) in bos_build/steps/__init__.py, so its
+# pipeline position never depends on which module imports this file first.
 class HuskPatchesModule(Step):
     produces = []
     requires = []
