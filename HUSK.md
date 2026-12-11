@@ -25,6 +25,12 @@ are in `docs/husk/`.
 
 | Path | Why |
 |---|---|
+| `packages/browseros/bos_build/core/products.py` | adds `HUSK_EXTENSION_ID` |
+| `packages/browseros/bos_build/products/__init__.py` | registers `HUSK_PRODUCT` |
+| `packages/browseros/bos_build/products/browserclaw/product.py` | `browserclaw-server` bundle also serves `husk` |
+| `packages/browseros/bos_build/products/products_test.py` | registry now has three products |
+| `packages/browseros/bos_build/core/context_test.py` | debug extension union includes Husk's |
+| `packages/browseros/bos_build/cli/release_test.py` | `--all` spans three products |
 
 ## Build machine
 

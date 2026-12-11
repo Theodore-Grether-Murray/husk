@@ -14,6 +14,7 @@ from .products import (
     BROWSEROS_AGENT_EXTENSION_ID,
     BROWSEROS_BUG_REPORTER_EXTENSION_ID,
     BROWSERCLAW_EXTENSION_ID,
+    HUSK_EXTENSION_ID,
     ProductDescriptor,
     get_product_descriptor,
 )
@@ -214,9 +215,10 @@ class GetAppPathTest(unittest.TestCase):
             (BROWSEROS_AGENT_EXTENSION_ID, "BrowserOS agent"),
             (BROWSEROS_BUG_REPORTER_EXTENSION_ID, "BrowserOS bug reporter"),
             (BROWSERCLAW_EXTENSION_ID, "BrowserOS neo app"),
+            (HUSK_EXTENSION_ID, "Husk app"),  # Husk fork
         )
 
-        for product in ("browseros", "browserclaw"):
+        for product in ("browseros", "browserclaw", "husk"):
             with self.subTest(product=product):
                 ctx = self._context(
                     chromium_src=Path("/nonexistent-src"),
