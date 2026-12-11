@@ -1,0 +1,94 @@
+# check_branding.sh on public BrowserOS neo 155.0.8318.26 (release), 2026-12-11. Total 24668 hits; ~23.8k are the product name in */locale.pak and InfoPlist.strings (fixed by Husk's string_replacements). Non-locale hits below.
+Contents/Frameworks/BrowserOS neo Framework.framework/Versions/X/BrowserOS neo Framework: .browserclaw
+Contents/Frameworks/BrowserOS neo Framework.framework/Versions/X/BrowserOS neo Framework: 8YMKWU47S5.com.browseros.BrowserClaw.devicetrust
+Contents/Frameworks/BrowserOS neo Framework.framework/Versions/X/BrowserOS neo Framework: 8YMKWU47S5.com.browseros.BrowserClaw.secure-payment-confirmation
+Contents/Frameworks/BrowserOS neo Framework.framework/Versions/X/BrowserOS neo Framework: 8YMKWU47S5.com.browseros.BrowserClaw.unexportable-keys
+Contents/Frameworks/BrowserOS neo Framework.framework/Versions/X/BrowserOS neo Framework: 8YMKWU47S5.com.browseros.BrowserClaw.webauthn
+Contents/Frameworks/BrowserOS neo Framework.framework/Versions/X/BrowserOS neo Framework: 8YMKWU47S5.com.browseros.BrowserClaw.webauthn-uvk
+Contents/Frameworks/BrowserOS neo Framework.framework/Versions/X/BrowserOS neo Framework: BROWSERCLAW_DIR
+Contents/Frameworks/BrowserOS neo Framework.framework/Versions/X/BrowserOS neo Framework: BROWSERCLAW_HOSTED_MODE
+Contents/Frameworks/BrowserOS neo Framework.framework/Versions/X/BrowserOS neo Framework: BrowserClaw
+Contents/Frameworks/BrowserOS neo Framework.framework/Versions/X/BrowserOS neo Framework: BrowserClaw Safe Storage
+Contents/Frameworks/BrowserOS neo Framework.framework/Versions/X/BrowserOS neo Framework: BrowserClaw server
+Contents/Frameworks/BrowserOS neo Framework.framework/Versions/X/BrowserOS neo Framework: BrowserClawEnterpriseCompanion
+Contents/Frameworks/BrowserOS neo Framework.framework/Versions/X/BrowserOS neo Framework: BrowserClawServer
+Contents/Frameworks/BrowserOS neo Framework.framework/Versions/X/BrowserOS neo Framework: BrowserClawUpdater
+Contents/Frameworks/BrowserOS neo Framework.framework/Versions/X/BrowserOS neo Framework: browserclaw
+Contents/Frameworks/BrowserOS neo Framework.framework/Versions/X/BrowserOS neo Framework: browserclaw.native.
+Contents/Frameworks/BrowserOS neo Framework.framework/Versions/X/BrowserOS neo Framework: com.browseros.BrowserClaw
+Contents/Frameworks/BrowserOS neo Framework.framework/Versions/X/BrowserOS neo Framework: https://cdn.browseros.com/appcast-claw
+Contents/Frameworks/BrowserOS neo Framework.framework/Versions/X/BrowserOS neo Framework: https://cdn.browseros.com/appcast-claw-server.alpha.xml
+Contents/Frameworks/BrowserOS neo Framework.framework/Versions/X/BrowserOS neo Framework: https://cdn.browseros.com/appcast-claw-server.xml
+Contents/Frameworks/BrowserOS neo Framework.framework/Versions/X/BrowserOS neo Framework: https://cdn.browseros.com/extensions/extensions.alpha.json
+Contents/Frameworks/BrowserOS neo Framework.framework/Versions/X/BrowserOS neo Framework: https://cdn.browseros.com/extensions/extensions.json
+Contents/Frameworks/BrowserOS neo Framework.framework/Versions/X/BrowserOS neo Framework: https://cdn.browseros.com/extensions/update-manifest.alpha.xml
+Contents/Frameworks/BrowserOS neo Framework.framework/Versions/X/BrowserOS neo Framework: https://cdn.browseros.com/extensions/update-manifest.xml
+Contents/Frameworks/BrowserOS neo Framework.framework/Versions/X/BrowserOS neo Framework: saltysaltBrowserClaw Safe Storage
+Contents/Frameworks/BrowserOS neo Framework.framework/Versions/X/Helpers/BrowserOS neo Helper (Alerts).app/Contents/Info.plist: <string>BrowserOS neo Helper (Alerts)</string>
+Contents/Frameworks/BrowserOS neo Framework.framework/Versions/X/Helpers/BrowserOS neo Helper (Alerts).app/Contents/Info.plist: <string>com.browseros.BrowserClaw.framework.AlertNotification
+Contents/Frameworks/BrowserOS neo Framework.framework/Versions/X/Helpers/BrowserOS neo Helper (Alerts).app/Contents/Info.plist: <string>com.browseros.BrowserClaw.framework.AlertNotificationService</str
+Contents/Frameworks/BrowserOS neo Framework.framework/Versions/X/Helpers/BrowserOS neo Helper (Aperitif Alerts).app/Contents/Info.plist: <string>BrowserOS neo Helper (Aperitif Alerts)</string>
+Contents/Frameworks/BrowserOS neo Framework.framework/Versions/X/Helpers/BrowserOS neo Helper (Aperitif Alerts).app/Contents/Info.plist: <string>com.browseros.BrowserClaw.framework.AlertNotification
+Contents/Frameworks/BrowserOS neo Framework.framework/Versions/X/Helpers/BrowserOS neo Helper (Aperitif Alerts).app/Contents/Info.plist: <string>com.browseros.BrowserClaw.framework.AlertNotificationService</str
+Contents/Frameworks/BrowserOS neo Framework.framework/Versions/X/Helpers/BrowserOS neo Helper (Aperitif GPU).app/Contents/Info.plist: <string>BrowserOS neo Helper (Aperitif GPU)</string>
+Contents/Frameworks/BrowserOS neo Framework.framework/Versions/X/Helpers/BrowserOS neo Helper (Aperitif GPU).app/Contents/Info.plist: <string>com.browseros.BrowserClaw.helper</string>
+Contents/Frameworks/BrowserOS neo Framework.framework/Versions/X/Helpers/BrowserOS neo Helper (Aperitif Renderer).app/Contents/Info.plist: <string>BrowserOS neo Helper (Aperitif Renderer)</string>
+Contents/Frameworks/BrowserOS neo Framework.framework/Versions/X/Helpers/BrowserOS neo Helper (Aperitif Renderer).app/Contents/Info.plist: <string>com.browseros.BrowserClaw.helper.renderer</string>
+Contents/Frameworks/BrowserOS neo Framework.framework/Versions/X/Helpers/BrowserOS neo Helper (Aperitif).app/Contents/Info.plist: <string>BrowserOS neo Helper (Aperitif)</string>
+Contents/Frameworks/BrowserOS neo Framework.framework/Versions/X/Helpers/BrowserOS neo Helper (Aperitif).app/Contents/Info.plist: <string>com.browseros.BrowserClaw.helper</string>
+Contents/Frameworks/BrowserOS neo Framework.framework/Versions/X/Helpers/BrowserOS neo Helper (GPU).app/Contents/Info.plist: <string>BrowserOS neo Helper (GPU)</string>
+Contents/Frameworks/BrowserOS neo Framework.framework/Versions/X/Helpers/BrowserOS neo Helper (GPU).app/Contents/Info.plist: <string>com.browseros.BrowserClaw.helper</string>
+Contents/Frameworks/BrowserOS neo Framework.framework/Versions/X/Helpers/BrowserOS neo Helper (Renderer).app/Contents/Info.plist: <string>BrowserOS neo Helper (Renderer)</string>
+Contents/Frameworks/BrowserOS neo Framework.framework/Versions/X/Helpers/BrowserOS neo Helper (Renderer).app/Contents/Info.plist: <string>com.browseros.BrowserClaw.helper.renderer</string>
+Contents/Frameworks/BrowserOS neo Framework.framework/Versions/X/Helpers/BrowserOS neo Helper.app/Contents/Info.plist: <string>BrowserOS neo Helper</string>
+Contents/Frameworks/BrowserOS neo Framework.framework/Versions/X/Helpers/BrowserOS neo Helper.app/Contents/Info.plist: <string>com.browseros.BrowserClaw.helper</string>
+Contents/Frameworks/BrowserOS neo Framework.framework/Versions/X/Resources/Info.plist: <string>BrowserOS neo Framework</string>
+Contents/Frameworks/BrowserOS neo Framework.framework/Versions/X/Resources/Info.plist: <string>com.browseros.BrowserClaw.framework</string>
+Contents/Frameworks/BrowserOS neo Framework.framework/Versions/X/Resources/app_mode-Info.plist: <string>com.browseros.BrowserClaw.app.@APP_MODE_SHORTCUT_ID@<
+Contents/Frameworks/BrowserOS neo Framework.framework/Versions/X/Resources/app_mode-Info.plist: <string>com.browseros.BrowserClaw.app.@APP_MODE_SHORTCUT_ID@</string>
+Contents/Frameworks/BrowserOS neo Framework.framework/Versions/X/Resources/browseros_extensions/adlpneommgkgeanpaekgoaolcpncohkf.crx:     "browserOS"
+Contents/Frameworks/BrowserOS neo Framework.framework/Versions/X/Resources/browseros_extensions/adlpneommgkgeanpaekgoaolcpncohkf.crx:   "name": "BrowserOS Feedback",
+Contents/Frameworks/BrowserOS neo Framework.framework/Versions/X/Resources/browseros_extensions/adlpneommgkgeanpaekgoaolcpncohkf.crx:   "update_url": "https://cdn.browseros.com/extensions/update-manifest.xml",
+Contents/Frameworks/BrowserOS neo Framework.framework/Versions/X/Resources/browseros_extensions/adlpneommgkgeanpaekgoaolcpncohkf.crx: :e.product},k(e.product)," ",e.versions.browseros??""," 
+Contents/Frameworks/BrowserOS neo Framework.framework/Versions/X/Resources/browseros_extensions/adlpneommgkgeanpaekgoaolcpncohkf.crx: const r=t(e);if(1!==r.schemaVersion||!["browseros","browseros-neo","browseros-feedback"].
+Contents/Frameworks/BrowserOS neo Framework.framework/Versions/X/Resources/browseros_extensions/adlpneommgkgeanpaekgoaolcpncohkf.crx: uct,collectedAt:r.collectedAt,versions:{browseros:s(n.browseros),chromium:s(n.chromium),s
+Contents/Frameworks/BrowserOS neo Framework.framework/Versions/X/Resources/browseros_extensions/pjimfkbpehlcllblajnpfamdfjhhlgkc.crx:     "browserOS",
+Contents/Frameworks/BrowserOS neo Framework.framework/Versions/X/Resources/browseros_extensions/pjimfkbpehlcllblajnpfamdfjhhlgkc.crx:     "default_title": "BrowserOS neo"
+Contents/Frameworks/BrowserOS neo Framework.framework/Versions/X/Resources/browseros_extensions/pjimfkbpehlcllblajnpfamdfjhhlgkc.crx:     <title>BrowserOS neo</title>
+Contents/Frameworks/BrowserOS neo Framework.framework/Versions/X/Resources/browseros_extensions/pjimfkbpehlcllblajnpfamdfjhhlgkc.crx:   "description": "BrowserOS neo \u2014 the browser for AI agents.",
+Contents/Frameworks/BrowserOS neo Framework.framework/Versions/X/Resources/browseros_extensions/pjimfkbpehlcllblajnpfamdfjhhlgkc.crx:   "name": "BrowserOS neo",
+Contents/Frameworks/BrowserOS neo Framework.framework/Versions/X/Resources/browseros_extensions/pjimfkbpehlcllblajnpfamdfjhhlgkc.crx:   "update_url": "https://cdn.browseros.com/extensions/update-manifest.xml",
+Contents/Frameworks/BrowserOS neo Framework.framework/Versions/X/Resources/browseros_extensions/pjimfkbpehlcllblajnpfamdfjhhlgkc.crx: 4.964 1024 1024" role="img" aria-label="BrowserOS neo"><title>BrowserOS neo</title><switc
+Contents/Frameworks/BrowserOS neo Framework.framework/Versions/X/Resources/browseros_extensions/pjimfkbpehlcllblajnpfamdfjhhlgkc.crx: icons/browserclaw.svg
+Contents/Frameworks/BrowserOS neo Framework.framework/Versions/X/Resources/browseros_extensions/pjimfkbpehlcllblajnpfamdfjhhlgkc.crx: icons/browserclaw.svgPK
+Contents/Frameworks/BrowserOS neo Framework.framework/Versions/X/Resources/browseros_extensions/pjimfkbpehlcllblajnpfamdfjhhlgkc.crx: onst t=ge(e);if(t.schemaVersion!==1||!["browseros","browseros-neo","browseros-feedback"].
+Contents/Frameworks/BrowserOS neo Framework.framework/Versions/X/Resources/browseros_extensions/pjimfkbpehlcllblajnpfamdfjhhlgkc.crx: ound=(function(){"use strict";const fs="browseros:diagnostics:get",ps="browseros:diagnost
+Contents/Frameworks/BrowserOS neo Framework.framework/Versions/X/Resources/browseros_extensions/pjimfkbpehlcllblajnpfamdfjhhlgkc.crx: t a=o("span","nt-brand");a.textContent="BrowserOS neo";const c=o("span","nt-spacer"),d=o(
+Contents/Frameworks/BrowserOS neo Framework.framework/Versions/X/Resources/browseros_extensions/pjimfkbpehlcllblajnpfamdfjhhlgkc.crx: tchId!==A.batchId),v("queue-eviction","[browseros-claw replay] recording batch evicted un
+Contents/Frameworks/BrowserOS neo Framework.framework/Versions/X/Resources/browseros_extensions/pjimfkbpehlcllblajnpfamdfjhhlgkc.crx: })])}finally{clearTimeout(n)}}const ij="browseros.diagnostics.v1";async function _se(e=0)
+Contents/Frameworks/BrowserOS neo Framework.framework/Versions/X/Resources/install.sh:   readonly KS_ADMIN="/Library/BrowserOS/BrowserClawSoftwareUpdate/BrowserClawSoftwareUpdate
+Contents/Frameworks/BrowserOS neo Framework.framework/Versions/X/Resources/install.sh: owserOS neo Framework.framework/Helpers/BrowserClawUpdater.app/Contents/MacOS/BrowserClawUp
+Contents/Frameworks/BrowserOS neo Framework.framework/Versions/X/_CodeSignature/CodeResources: <string>identifier "com.browseros.BrowserClaw.app_mode_loader" and anchor apple gener
+Contents/Frameworks/BrowserOS neo Framework.framework/Versions/X/_CodeSignature/CodeResources: <string>identifier "com.browseros.BrowserClaw.crashpad_handler" and anchor apple gene
+Contents/Frameworks/BrowserOS neo Framework.framework/Versions/X/_CodeSignature/CodeResources: <string>identifier "com.browseros.BrowserClaw.helper" and anchor apple generic and ce
+Contents/Frameworks/BrowserOS neo Framework.framework/Versions/X/_CodeSignature/CodeResources: <string>identifier "com.browseros.BrowserClaw.helper.alerts" and anchor apple generic
+Contents/Frameworks/BrowserOS neo Framework.framework/Versions/X/_CodeSignature/CodeResources: <string>identifier "com.browseros.BrowserClaw.helper.aperitif alerts" and anchor appl
+Contents/Frameworks/BrowserOS neo Framework.framework/Versions/X/_CodeSignature/CodeResources: <string>identifier "com.browseros.BrowserClaw.helper.aperitif gpu" and anchor apple g
+Contents/Frameworks/BrowserOS neo Framework.framework/Versions/X/_CodeSignature/CodeResources: <string>identifier "com.browseros.BrowserClaw.helper.aperitif renderer" and anchor ap
+Contents/Frameworks/BrowserOS neo Framework.framework/Versions/X/_CodeSignature/CodeResources: <string>identifier "com.browseros.BrowserClaw.helper.aperitif" and anchor apple gener
+Contents/Frameworks/BrowserOS neo Framework.framework/Versions/X/_CodeSignature/CodeResources: <string>identifier "com.browseros.BrowserClaw.helper.gpu" and anchor apple generic an
+Contents/Frameworks/BrowserOS neo Framework.framework/Versions/X/_CodeSignature/CodeResources: <string>identifier "com.browseros.BrowserClaw.helper.renderer" and anchor apple gener
+Contents/Frameworks/BrowserOS neo Framework.framework/Versions/X/_CodeSignature/CodeResources: <string>identifier "com.browseros.BrowserClaw.web_app_shortcut_copier" and anchor app
+Contents/Info.plist: <string>BrowserClaw</string>
+Contents/Info.plist: <string>BrowserOS neo</string>
+Contents/Info.plist: <string>com.browseros.BrowserClaw</string>
+Contents/Resources/BrowserClawServer/default/resources/skills/browserclaw/SKILL.md: ing. When the user says "use neo", "use browserclaw", "use BrowserOS", or "use BrowserOS ne
+Contents/Resources/com.browseros.BrowserClaw.manifest/Contents/Resources/com.browseros.BrowserClaw.manifest: <string>com.browseros.BrowserClaw</string>
+Contents/_CodeSignature/CodeResources: <key>Resources/BrowserClawServer/default/resources/bin/browseros-c
+Contents/_CodeSignature/CodeResources: <key>Resources/BrowserClawServer/default/resources/skills/browserc
+Contents/_CodeSignature/CodeResources: <key>Resources/com.browseros.BrowserClaw.manifest/Contents/Resources/com.browser
+Contents/_CodeSignature/CodeResources: <key>Resources/com.browseros.BrowserClaw.manifest/Contents/Resources/en.lproj/Lo
+Contents/_CodeSignature/CodeResources: <string>identifier "com.browseros.BrowserClaw.framework" and anchor apple generic and
+Contents/_CodeSignature/CodeResources: os.BrowserClaw.manifest</key>
+Info.plist: CFBundleIdentifier=com.browseros.BrowserClaw (want com.huskbrowser.Husk)
+Info.plist: CFBundleName=BrowserOS neo (want Husk)

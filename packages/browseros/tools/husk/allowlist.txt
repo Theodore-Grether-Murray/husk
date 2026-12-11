@@ -1,0 +1,7 @@
+# One extended regex per line, matched against "<path>: <text>" hit lines.
+# Everything after '#' is the reason. Never allowlist text a user reads.
+
+[Cc]opyright.*BrowserOS                           # AGPL credits: keep upstream copyright notices
+github\.com/browseros-ai/BrowserOS(/blob|/tree)?[^/]*LICENSE  # licence/credits link required by AGPL
+browseros-claw-server                             # internal server binary name, Activity Monitor only (decided in Plan 1)
+chrome\.browserOS|browserOS\.                     # internal extension API namespace, never shown
